@@ -42,17 +42,17 @@ function setScrolled(isScrolled) {
     }
 }
 
-// useEffect para rolagem
+
 const handleScroll = () => {
     setScrolled(window.scrollY > 50);
 };
 
 window.addEventListener('scroll', handleScroll);
-// Chama uma vez para configurar o estado inicial, se necessário (embora não seja necessário para scroll > 50)
+
 handleScroll(); 
 
 
-// 3. Função de Rolagem (scrollToSection)
+
 window.scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -65,7 +65,7 @@ window.scrollToSection = (id) => {
     }
 };
 
-// Adiciona o evento de clique para os botões do menu mobile para fechar
+
 document.querySelectorAll('.mobile-nav-btn').forEach(button => {
     button.addEventListener('click', () => {
         setMobileMenuOpen(false);

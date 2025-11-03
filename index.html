@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC ODYSSE: FRONTIERS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* Configuração do Tailwind para estilos de sombra e cor personalizados */
+        :root {
+            --cyan-400: #22d3ee;
+            --cyan-500: #06b6d4;
+        }
+
+       /* Definições de sombra personalizadas */
+        .glow-drop {
+          filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.5));
+        }
+        .glow-md {
+          box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+        }
+        .glow-lg {
+          box-shadow: 0 0 50px rgba(34, 211, 238, 0.6);
+        }
+        .glow-sm {
+          box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+        }
+
+        /* variações de hover */
+        .hover-glow-lg:hover { box-shadow: 0 0 50px rgba(34, 211, 238, 0.6); }
+        .hover-glow-md:hover { box-shadow: 0 0 30px rgba(34, 211, 238, 0.3); }
+
+        /* Estilo da Navbar ao rolar */
+        .nav-scrolled {
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <div id="app" class="min-h-screen bg-black text-white">
+        
+        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"> 
+            <div class="container mx-auto px-4 py-4">  
+                <div class="flex items-center justify-between">  
+                    <div class="text-2xl font-bold text-cyan-400 tracking-wider">COSMIC ODYSSE</div>  
+        
+                    <div class="hidden md:flex items-center gap-8" id="desktop-menu">  
+                        <button onclick="scrollToSection('home')" class="nav-btn text-gray-300 hover:text-cyan-400 transition-colors">Início</button>  
+                        <button onclick="scrollToSection('story')" class="nav-btn text-gray-300 hover:text-cyan-400 transition-colors">História</button>  
+                        <button onclick="scrollToSection('features')" class="nav-btn text-gray-300 hover:text-cyan-400 transition-colors">Recursos</button>  
+                        <button onclick="scrollToSection('download')" class="nav-btn text-gray-300 hover:text-cyan-400 transition-colors">Download</button>  
+                        
+                        <div class="relative group">  
+                            <button class="flex items-center gap-1 text-gray-300 hover:text-cyan-400 transition-colors">  
+                                Idiomas 
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </button>  
+                            <div class="absolute top-full right-0 mt-2 bg-gray-900 border border-cyan-500/30 rounded-lg p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">  
+                                <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">English</button>  
+                                <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">Português</button>  
+                                <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">Español</button>  
+                            </div>  
+                        </div>
+                    </div>  
+        
+                    <button id="mobile-menu-btn" class="md:hidden text-cyan-400">  
+                        <svg id="menu-icon-open" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>  
+                </div>  
+        
+                <div id="mobile-menu" class="md:hidden mt-4 pb-4 border-t border-cyan-500/20 pt-4 hidden">  
+                    <div class="flex flex-col gap-4">  
+                        <button onclick="scrollToSection('home')" class="mobile-nav-btn text-gray-300 hover:text-cyan-400 transition-colors text-left">Início</button>  
+                        <button onclick="scrollToSection('story')" class="mobile-nav-btn text-gray-300 hover:text-cyan-400 transition-colors text-left">História</button>  
+                        <button onclick="scrollToSection('features')" class="mobile-nav-btn text-gray-300 hover:text-cyan-400 transition-colors text-left">Recursos</button>  
+                        <button onclick="scrollToSection('download')" class="mobile-nav-btn text-gray-300 hover:text-cyan-400 transition-colors text-left">Download</button>  
+                        <div class="border-t border-cyan-500/20 pt-4">  
+                            <p class="text-sm text-gray-400 mb-2">Idiomas</p>  
+                            <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">English</button>  
+                            <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">Português</button>  
+                            <button class="block px-4 py-2 text-sm hover:bg-cyan-500/20 rounded w-full text-left">Español</button>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>
+        </nav>
+        
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div class="section-bg-image">  
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Imagem%20do%20WhatsApp%20de%202025-11-03%20%C3%A0%28s%29%2014.24.24_38b39189-Wkix4AAOJ0kHShPKgqpJJqy0S2kYgT.jpg" 
+                    alt="Cosmic Odysse: Frontiers - Batalha Espacial Épica" class="object-cover" />  
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black"></div>  
+            </div>  
+        
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">  
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 text-cyan-400 tracking-wider glow-drop">  
+                    COSMIC ODYSSE:<br />FRONTIERS  
+                </h1>  
+                <p class="text-xl md:text-3xl text-gray-200 mb-8 font-light tracking-wide">  
+                    Embarque em uma Saga Espacial Épica  
+                </p>  
+                <button onclick="scrollToSection('download')" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-6 text-lg rounded-lg glow-md hover-glow-lg transition-all">  
+                    JOGAR AGORA  
+                </button>  
+            </div>
+        </section>
+        
+        <section id="story" class="relative py-32 px-4 mt-24">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black"></div>  
+            <div class="absolute inset-0 opacity-20 section-bg-image">  
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Imagem%20do%20WhatsApp%20de%202025-11-03%20%C3%A0%28s%29%2011.38.06_75cc9df6-MwWSlkf1arokJhgSPuBe8q6wQquvzL.jpg" 
+                    alt="Fundo de Galáxia" class="object-cover" />  
+            </div>  
+        
+            <div class="relative z-10 container mx-auto max-w-4xl">  
+                <h2 class="text-5xl md:text-6xl font-bold text-center mb-16 text-cyan-400 mt-32">A HISTÓRIA</h2>  
+        
+                <div class="space-y-8 text-gray-300 text-lg leading-relaxed">  
+                    <p>
+                        No ano de 2847, a humanidade está à beira de sua maior conquista—e seu desafio mais perigoso. A descoberta  
+                        do Motor de Dobra Quântica quebrou as barreiras do espaço-tempo, abrindo portais para galáxias distantes  
+                        antes consideradas inalcançáveis.  
+                    </p>  
+        
+                    <p>
+                        Você é um Comandante de Fronteira, um dos poucos escolhidos para liderar a expansão da humanidade pelo  
+                        desconhecido cósmico. Mas o universo está longe de estar vazio. Civilizações antigas, impérios alienígenas  
+                        hostis e entidades cósmicas misteriosas guardam seus territórios com poder inimaginável.  
+                    </p>  
+        
+                    <p>
+                        À medida que você se aventura mais profundamente no espaço inexplorado, descobrirá os segredos dos  
+                        Antigos—uma raça extinta há muito tempo cuja tecnologia pode salvar a humanidade ou condená-la à extinção.  
+                        Cada decisão que você tomar moldará o destino de incontáveis mundos.  
+                    </p>  
+        
+                    <p class="font-semibold text-cyan-300 text-xl">  
+                        As fronteiras aguardam. Você será o salvador da humanidade, ou sucumbirá à escuridão entre as estrelas?  
+                    </p>  
+                </div>  
+            </div>
+        </section>
+        
+        <section id="features" class="relative py-32 px-4 bg-black mt-24 mb-24">
+            <div class="container mx-auto max-w-6xl">  
+                <h2 class="text-5xl md:text-6xl font-bold text-center mb-20 text-cyan-400 mt-32">RECURSOS DO JOGO</h2>  
+        
+                <div class="grid md:grid-cols-3 gap-10">  
+                    <div class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-cyan-500/30 rounded-xl p-8 hover:border-cyan-400 transition-all hover-glow-md">  
+                        <div class="mb-6">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Imagem%20do%20WhatsApp%20de%202025-11-03%20%C3%A0%28s%29%2012.11.33_b31dbefc-Photoroom-IdtQDeufqQQ4CejLaCDKta0bqO7g59.png"  
+                                alt="Explore Galáxias Distantes"  
+                                class="rounded-lg w-full aspect-square object-contain bg-gray-900" />  
+                        </div>  
+                        <h3 class="text-2xl font-bold mb-4 text-cyan-300">Explore Galáxias Distantes</h3>  
+                        <p class="text-gray-400 leading-relaxed">  
+                            Navegue por galáxias geradas proceduralmente, cada uma com sistemas estelares únicos, planetas e  
+                            fenômenos cósmicos. Descubra tesouros escondidos, ruínas antigas e anomalias misteriosas.  
+                        </p>  
+                    </div>  
+        
+                    <div class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-cyan-500/30 rounded-xl p-8 hover:border-cyan-400 transition-all hover-glow-md">  
+                        <div class="mb-6">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Imagem%20do%20WhatsApp%20de%202025-11-03%20%C3%A0%28s%29%2012.11.32_8165a6f7-Photoroom-UzZCqOm6y80jbNhwhUMukA3m7FlVY1.png"  
+                                alt="Personalize sua Nave"  
+                                class="rounded-lg w-full aspect-square object-contain bg-gray-900" />  
+                        </div>  
+                        <h3 class="text-2xl font-bold mb-4 text-cyan-300">Personalize sua Nave</h3>  
+                        <p class="text-gray-400 leading-relaxed">  
+                            Construa e aprimore sua nave com milhares de componentes. De sistemas de armas a geradores de escudo,  
+                            crie a máquina de guerra definitiva adaptada ao seu estilo de jogo.  
+                        </p>  
+                    </div>  
+        
+                    <div class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-cyan-500/30 rounded-xl p-8 hover:border-cyan-400 transition-all hover-glow-md">  
+                        <div class="mb-6">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Imagem%20do%20WhatsApp%20de%202025-11-03%20%C3%A0%28s%29%2012.11.33_f86c82c3-Photoroom-fo7cJdc8bhXco5QG0ZVpYE6AUef496.png"  
+                                alt="Conquiste o Universo"  
+                                class="rounded-lg w-full aspect-square object-contain bg-gray-900" />  
+                        </div>  
+                        <h3 class="text-2xl font-bold mb-4 text-cyan-300">Conquiste o Universo</h3>  
+                        <p class="text-gray-400 leading-relaxed">  
+                            Participe de batalhas espaciais épicas, forme alianças ou domine pela força. Construa seu império pelas  
+                            estrelas e deixe sua marca no cosmos.  
+                        </p>  
+                    </div>  
+                </div>  
+        
+                <div class="mt-64 grid md:grid-cols-2 gap-8">  
+                    <div class="bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/30 rounded-xl p-6">  
+                        <h4 class="text-xl font-bold mb-3 text-cyan-300">Sistema de Combate Dinâmico</h4>  
+                        <p class="text-gray-400">  
+                            Domine a guerra espacial tática com mecânicas de combate em tempo real. Comande frotas, execute manobras  
+                            estratégicas e libere armas devastadoras.  
+                        </p>  
+                    </div>  
+        
+                    <div class="bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/30 rounded-xl p-6">  
+                        <h4 class="text-xl font-bold mb-3 text-cyan-300">Universo Multiplayer</h4>  
+                        <p class="text-gray-400">  
+                            Junte-se a milhares de jogadores em um universo online persistente. Negocie, compita ou coopere em  
+                            batalhas multiplayer massivas.  
+                        </p>  
+                    </div>  
+        
+                    <div class="bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/30 rounded-xl p-6">  
+                        <h4 class="text-xl font-bold mb-3 text-cyan-300">História Envolvente</h4>  
+                        <p class="text-gray-400">  
+                            Experimente uma narrativa imersiva com histórias ramificadas, personagens memoráveis e escolhas que  
+                            realmente importam.  
+                        </p>  
+                    </div>  
+        
+                    <div class="bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/30 rounded-xl p-6">  
+                        <h4 class="text-xl font-bold mb-3 text-cyan-300">Gestão de Recursos</h4>  
+                        <p class="text-gray-400">  
+                            Mine asteroides, estabeleça colônias e gerencie cadeias de suprimentos complexas para alimentar seu  
+                            império galáctico.  
+                        </p>  
+                    </div>  
+                </div>  
+            </div>
+        </section>
+        
+        <section id="download" class="relative py-32 px-4 mt-24">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-cyan-950/20 to-black"></div>  
+            
+            <div class="relative z-10 container mx-auto max-w-4xl text-center">  
+                <h2 class="text-5xl md:text-6xl font-bold mb-8 text-cyan-400 mt-32">BAIXE AGORA</h2>  
+                <p class="text-xl text-gray-300 mb-16">Disponível em todas as principais plataformas</p>  
+            
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">  
+                    <div class="bg-gray-900 border-2 border-cyan-500/30 rounded-xl p-6 hover:border-cyan-400 transition-all hover-glow-sm cursor-pointer">  
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/pc-9GJ2ugAKr0M4Mm4gLJHcpYtg3QEe5Z.jpg"  
+                                alt="PC" class="object-contain w-full h-full" />  
+                        </div>  
+                        <p class="text-cyan-300 font-bold">PC</p>  
+                        <p class="text-gray-400 text-sm mt-1">Windows / Mac / Linux</p>  
+                    </div>  
+                    <div class="bg-gray-900 border-2 border-cyan-500/30 rounded-xl p-6 hover:border-cyan-400 transition-all hover-glow-sm cursor-pointer">  
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/celular-4LG3jk7wCrGXBDtZRp1F2zLYTkvTV2.png"  
+                                alt="Android" class="object-contain w-full h-full" />  
+                        </div>  
+                        <p class="text-cyan-300 font-bold">Android</p>  
+                        <p class="text-gray-400 text-sm mt-1">Google Play</p>  
+                    </div>  
+                    <div class="bg-gray-900 border-2 border-cyan-500/30 rounded-xl p-6 hover:border-cyan-400 transition-all hover-glow-sm cursor-pointer">  
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/xbox-OlFgLoKjmedLMPDKoupmReAujCsuDS.png"  
+                                alt="Xbox" class="object-contain w-full h-full" />  
+                        </div>  
+                        <p class="text-cyan-300 font-bold">Xbox</p>  
+                        <p class="text-gray-400 text-sm mt-1">Series X|S / One</p>  
+                    </div>  
+                    <div class="bg-gray-900 border-2 border-cyan-500/30 rounded-xl p-6 hover:border-cyan-400 transition-all hover-glow-sm cursor-pointer">  
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">  
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/playstation-110-DMxfxHqVHMDBZdVLBGk6tWBmdCWsUH.png"  
+                                alt="PlayStation" class="object-contain w-full h-full" />  
+                        </div>  
+                        <p class="text-cyan-300 font-bold">PlayStation</p>  
+                        <p class="text-gray-400 text-sm mt-1">PS5 / PS4</p>  
+                    </div>  
+                </div>  
+            
+                <div class="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-xl p-8">  
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-300">Requisitos do Sistema</h3>  
+                    <div class="grid md:grid-cols-2 gap-8 text-left">  
+                        <div>  
+                            <h4 class="font-bold text-cyan-400 mb-3">MÍNIMO</h4>  
+                            <ul class="text-gray-300 text-sm space-y-2"> 
+                                <li>• SO: Windows 10 64-bit</li>  
+                                <li>• Processador: Intel Core i5-6600K</li>  
+                                <li>• Memória: 8 GB RAM</li>  
+                                <li>• Placa de Vídeo: NVIDIA GTX 1060 6GB</li>  
+                                <li>• Armazenamento: 50 GB disponíveis</li>  
+                            </ul>
+                        </div>  
+                        <div>  
+                            <h4 class="font-bold text-cyan-400 mb-3">RECOMENDADO</h4>  
+                            <ul class="text-gray-300 text-sm space-y-2">
+                                <li>• SO: Windows 11 64-bit</li>  
+                                <li>• Processador: Intel Core i7-9700K</li>  
+                                <li>• Memória: 16 GB RAM</li>  
+                                <li>• Placa de Vídeo: NVIDIA RTX 3070</li>
+                                <li>• Armazenamento: SSD 50 GB</li> 
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div> </section> </div> <script src="script.js"></script> 
+</body>
+</html>
